@@ -1,0 +1,39 @@
+<div class="card">
+  <div class="card-body">
+    <h2 class="h4">Agregar producto</h2>
+
+    <form #formulario (submit)="agregarProducto(nombre.value, descripcion.value); formulario.reset(); $event.preventDefault()">
+      <div class="mb-3">
+        <label for="nombre" class="form-label">Nombre</label>
+        <input
+          type="text"
+          id="nombre"
+          class="form-control"
+          placeholder="Escribe el nombre"
+          #nombre>
+      </div>
+
+      <div class="mb-3">
+        <label for="descripcion" class="form-label">Descripcion</label>
+        <input
+          type="text"
+          id="descripcion"
+          class="form-control"
+          placeholder="Escribe una descripcion"
+          #descripcion>
+      </div>
+
+      <button type="submit" class="btn btn-primary">Agregar</button>
+    </form>
+
+    <hr>
+
+    <h2 class="h4">Productos registrados</h2>
+    <ul class="list-group">
+      <li class="list-group-item" *ngFor="let producto of productos">
+        <strong>{{ producto.nombre }}</strong>
+        <p class="mb-0">{{ producto.descripcion }}</p>
+      </li>
+    </ul>
+  </div>
+</div>
